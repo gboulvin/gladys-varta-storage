@@ -3,176 +3,256 @@
   "type": "device",
   "name": "Varta Storage",
   "description": {
-    "en": "Batteries VARTA pulse / element",
-    "fr": "Intégration Varta Storage pour Gladys Assistant.",
-    "de": "Varta Storage-Integration für Gladys Assistant.",
-    "es": "Integración de Varta Storage para Gladys Assistant."
+    "en": "Read your VARTA pulse / element battery locally: charge and power",
+    "fr": "Lisez en local votre batterie VARTA pulse / element : charge et puissance",
+    "de": "Lokale Anzeige Ihrer VARTA pulse / element Batterie: Ladung und Leistung",
+    "es": "Lee en local tu batería VARTA pulse / element: carga y potencia"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-varta-storage:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-varta-storage/main/cover.png",
   "categories": ["energy"],
-  "transports": ["local", "cloud"],
+  "transports": ["local"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
-      "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
       },
-      "links": [
-        {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
-        }
-      ]
+      "description": {
+        "en": "Enter the local IP address of your VARTA battery. Everything stays on your network: no account, no cloud.",
+        "fr": "Saisissez l'adresse IP locale de votre batterie VARTA. Tout reste sur votre réseau : ni compte, ni cloud.",
+        "de": "Geben Sie die lokale IP-Adresse Ihrer VARTA-Batterie ein. Alles bleibt in Ihrem Netzwerk: kein Konto, keine Cloud.",
+        "es": "Introduce la dirección IP local de tu batería VARTA. Todo queda en tu red: sin cuenta ni nube."
+      }
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "host",
+      "type": "string",
+      "label": {
+        "en": "Battery address",
+        "fr": "Adresse de la batterie",
+        "de": "Adresse der Batterie",
+        "es": "Dirección de la batería"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
-    },
-    {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
       "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+        "en": "IP address or host name of the battery on your local network.",
+        "fr": "Adresse IP ou nom d'hôte de la batterie sur votre réseau local.",
+        "de": "IP-Adresse oder Hostname der Batterie in Ihrem lokalen Netzwerk.",
+        "es": "Dirección IP o nombre de host de la batería en tu red local."
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "placeholder": {
+        "en": "e.g. 192.168.1.50",
+        "fr": "ex. 192.168.1.50",
+        "de": "z. B. 192.168.1.50",
+        "es": "p. ej. 192.168.1.50"
+      },
+      "required": true
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the battery is read, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture de la batterie, en secondes (une minute minimum).",
+        "de": "Wie oft die Batterie gelesen wird, in Sekunden (mindestens eine Minute).",
+        "es": "Frecuencia de lectura de la batería, en segundos (mínimo un minuto)."
       },
       "required": false,
-      "default": 300,
+      "default": 60,
       "min": 60,
       "max": 3600
+    },
+    {
+      "key": "low_battery_threshold",
+      "type": "number",
+      "label": {
+        "en": "Low-charge threshold (%)",
+        "fr": "Seuil de charge faible (%)",
+        "de": "Schwelle niedriger Ladestand (%)",
+        "es": "Umbral de carga baja (%)"
+      },
+      "description": {
+        "en": "The \"Battery low\" scene trigger fires when the charge falls below this value.",
+        "fr": "Le déclencheur de scène « Batterie faible » se déclenche sous cette valeur.",
+        "de": "Der Szenen-Auslöser „Batterie niedrig“ wird unter diesem Wert ausgelöst.",
+        "es": "El disparador de escena «Batería baja» se activa por debajo de este valor."
+      },
+      "required": false,
+      "default": 20,
+      "min": 1,
+      "max": 99
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
-      "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
+      "timeout_seconds": 15
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "battery_low",
+      "label": {
+        "en": "Battery low",
+        "fr": "Batterie faible",
+        "de": "Batterie niedrig",
+        "es": "Batería baja"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "The battery charge fell below the configured threshold.",
+        "fr": "La charge de la batterie est passée sous le seuil configuré.",
+        "de": "Der Ladestand der Batterie ist unter die eingestellte Schwelle gefallen.",
+        "es": "La carga de la batería ha bajado del umbral configurado."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
+          "label": {
+            "en": "Battery",
+            "fr": "Batterie",
+            "de": "Batterie",
+            "es": "Batería"
+          }
         }
       ],
       "variables": [
         {
-          "key": "target",
-          "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "key": "soc",
+          "type": "number",
+          "label": {
+            "en": "Charge (%)",
+            "fr": "Charge (%)",
+            "de": "Ladestand (%)",
+            "es": "Carga (%)"
+          }
+        },
+        {
+          "key": "threshold",
+          "type": "number",
+          "label": {
+            "en": "Threshold (%)",
+            "fr": "Seuil (%)",
+            "de": "Schwelle (%)",
+            "es": "Umbral (%)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "battery_unreachable",
+      "label": {
+        "en": "Battery unreachable",
+        "fr": "Batterie injoignable",
+        "de": "Batterie nicht erreichbar",
+        "es": "Batería inaccesible"
+      },
+      "description": {
+        "en": "The battery has not answered for several reads in a row.",
+        "fr": "La batterie n'a pas répondu à plusieurs lectures de suite.",
+        "de": "Die Batterie hat mehrere Abfragen in Folge nicht beantwortet.",
+        "es": "La batería no ha respondido en varias lecturas seguidas."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Battery",
+            "fr": "Batterie",
+            "de": "Batterie",
+            "es": "Batería"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
+      "key": "refresh_battery",
+      "label": {
+        "en": "Read the battery now",
+        "fr": "Lire la batterie maintenant",
+        "de": "Batterie jetzt lesen",
+        "es": "Leer la batería ahora"
+      },
       "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+        "en": "Reads the battery immediately and returns its charge and powers.",
+        "fr": "Lit la batterie immédiatement et renvoie sa charge et ses puissances.",
+        "de": "Liest die Batterie sofort und liefert Ladestand und Leistungen.",
+        "es": "Lee la batería de inmediato y devuelve su carga y potencias."
       },
       "timeout_seconds": 15,
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ],
       "outputs": [
         {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "key": "soc",
+          "type": "number",
+          "label": {
+            "en": "Charge (%)",
+            "fr": "Charge (%)",
+            "de": "Ladestand (%)",
+            "es": "Carga (%)"
+          }
+        },
+        {
+          "key": "battery_power",
+          "type": "number",
+          "label": {
+            "en": "Battery power (W, + charging)",
+            "fr": "Puissance batterie (W, + en charge)",
+            "de": "Batterieleistung (W, + Laden)",
+            "es": "Potencia batería (W, + cargando)"
+          }
+        },
+        {
+          "key": "grid_power",
+          "type": "number",
+          "label": {
+            "en": "Grid power (W, + import)",
+            "fr": "Puissance réseau (W, + soutirage)",
+            "de": "Netzleistung (W, + Bezug)",
+            "es": "Potencia red (W, + importación)"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "battery_status",
+      "label": {
+        "en": "Battery status",
+        "fr": "État de la batterie",
+        "de": "Batteriestatus",
+        "es": "Estado de la batería"
       },
-      "icon": "activity",
+      "description": {
+        "en": "Charge gauge, charging and discharging power, connection and a refresh button.",
+        "fr": "Jauge de charge, puissance de charge et décharge, connexion, bouton de rafraîchissement.",
+        "de": "Ladeanzeige, Lade- und Entladeleistung, Verbindung und Aktualisieren-Taste.",
+        "es": "Medidor de carga, potencia de carga y descarga, conexión y botón de actualizar."
+      },
+      "icon": "battery-charging",
       "action_timeout_seconds": 15
     }
   ]

@@ -13,5 +13,13 @@ the notes of the version's GitHub Release.
 ### Added
 
 - First version of the Varta Storage integration, created from the Gladys JavaScript template.
+- Local reading of a VARTA pulse / element battery (`/cgi/ems_data.xml`): battery level, charge, discharge and grid power.
+- Scene triggers "Battery low" and "Battery unreachable", scene action "Read the battery now", dashboard widget "Battery status".
+- "Test the connection" button, configurable refresh interval and low-charge threshold.
+- Manifest texts and documentation in English, French, German and Spanish; new cover image.
+
+### Removed
+
+- The template demo devices (weather station, plug, light, switch, motion sensor, camera) and their tests.
 
 [Unreleased]: https://github.com/gboulvin/gladys-varta-storage/commits/main
