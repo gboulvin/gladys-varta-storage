@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-02
+
 ### Added
 
 - First version of the Varta Storage integration, created from the Gladys JavaScript template.
@@ -22,4 +24,5 @@ the notes of the version's GitHub Release.
 
 - The template demo devices (weather station, plug, light, switch, motion sensor, camera) and their tests.
 
-[Unreleased]: https://github.com/gboulvin/gladys-varta-storage/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-varta-storage/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-varta-storage/releases/tag/v1.1.0
